@@ -28,3 +28,5 @@ npm run dev        → http://localhost:5173   (el backend debe estar corriendo)
 - Framework: Vite · Build: `npm run build` · Output: `dist`
 - Variable de entorno: `VITE_API_URL=https://tu-api.onrender.com`
 - `vercel.json` ya redirige todas las rutas a `index.html` (para recargar `/banco` sin error).
+
+Deploy en Vercel
