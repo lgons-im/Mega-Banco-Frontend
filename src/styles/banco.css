@@ -1259,3 +1259,13 @@ td {
     padding-top: 36px;
   }
 }
+
+.bk-footer .bk-logo__t {
+  color: #ffffff;
+}
+
+.bk-footer .bk-logo img {
+  background: #ffffff;
+  padding: 4px;
+  border-radius: 10px;
+}
