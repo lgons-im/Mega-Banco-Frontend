@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import PageTransition from "../motion/PageTransition.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCarrito } from "../hooks/useCarrito.js";
-import MenuRoles from "./MenuRoles.jsx";
 import { Carro, Usuario } from "./Iconos.jsx";
 import { MENU, NOMBRE_APP } from "../lib/menu.js";
 
@@ -40,7 +39,7 @@ export default function Layout() {
 
   const unidades = Object.values(carrito).reduce(
     (a, n) => a + Number(n || 0),
-    0
+    0,
   );
   const buscar = (e) => {
     e.preventDefault();
@@ -161,7 +160,6 @@ export default function Layout() {
           </div>
         </nav>
       </header>
-      <MenuRoles />
       <Migas />
       <main id="contenido" tabIndex={-1}>
         <div className="contenedor pagina">
