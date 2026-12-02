@@ -9,7 +9,11 @@ export default function LogoBA({ texto = true, claro = true }) {
         height="38"
         style={{ borderRadius: "11px", objectFit: "contain" }}
       />
-      {texto && <span className={'bk-logo__t' + (claro ? '' : ' bk-logo__t--osc')}>Banco <b>Andino</b></span>}
+      {texto && (
+        <span className={"bk-logo__t" + (claro ? "" : " bk-logo__t--osc")}>
+          Banco <b>Andino</b>
+        </span>
+      )}
     </span>
-  );
+  );v
 }
