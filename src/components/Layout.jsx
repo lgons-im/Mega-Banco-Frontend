@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import PageTransition from "../motion/PageTransition.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -36,25 +36,11 @@ export default function Layout() {
   const { sesion, usuario, cerrarSesion } = useAuth();
   const carrito = useCarrito();
   const ir = useNavigate();
-  const { pathname } = useLocation();
   const [q, setQ] = useState("");
-
-  // Detecta si la ruta actual pertenece a Banco Andino
-  const esBanco = pathname.startsWith("/banco");
-
-  // Cambia el título y el ícono (favicon) de la pestaña del navegador según la sección
-  useEffect(() => {
-    document.title = esBanco ? "Banco Andino Perú" : "MegaMercado Perú";
-
-    const favicon = document.querySelector("link[rel='icon']");
-    if (favicon) {
-      favicon.href = esBanco ? "/img/logo-banco.svg" : "/img/logo-cesta.svg";
-    }
-  }, [esBanco]);
 
   const unidades = Object.values(carrito).reduce(
     (a, n) => a + Number(n || 0),
-    0,
+    0
   );
   const buscar = (e) => {
     e.preventDefault();
@@ -62,181 +48,6 @@ export default function Layout() {
   };
   const activo = ({ isActive }) => (isActive ? "on" : undefined);
 
-  // =========================================================================
-  // 1. DISEÑO EXCLUSIVO PARA BANCO ANDINO
-  // =========================================================================
-  if (esBanco) {
-    return (
-      <>
-        <a className="saltar" href="#contenido">
-          Saltar al contenido
-        </a>
-        <div
-          className="topbar no-print"
-          style={{ backgroundColor: "#0f172a", color: "#f8fafc" }}
-        >
-          <div className="contenedor">
-            <p>
-              Banca Digital 24/7 · Tus compras en MegaMercado sin comisiones
-            </p>
-            <a
-              href="/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "#38bdf8" }}
-            >
-              Ir a MegaMercado ↗
-            </a>
-          </div>
-        </div>
-
-        <header
-          className="header no-print"
-          style={{ borderBottom: "2px solid #0284c7" }}
-        >
-          <div className="contenedor header__main">
-            <Link
-              className="logo"
-              to="/banco"
-              aria-label="Banco Andino, ir al inicio"
-            >
-              <img
-                src="/img/logo-banco.svg"
-                alt=""
-                width="44"
-                height="44"
-                style={{ marginRight: "10px" }}
-              />
-              Banco<span style={{ color: "#0284c7" }}>Andino</span>
-            </Link>
-
-            <div className="header__acciones">
-              {sesion ? (
-                <>
-                  <Link className="cuenta" to="/banco">
-                    <Usuario />
-                    <span>
-                      <span className="cuenta__saludo">Banca en línea</span>
-                      <span className="cuenta__accion">
-                        {usuario.nombre.split(" ")[0]}
-                      </span>
-                    </span>
-                  </Link>
-                  <button
-                    type="button"
-                    className="salir"
-                    onClick={() => {
-                      cerrarSesion();
-                      ir("/banco");
-                    }}
-                  >
-                    Salir
-                  </button>
-                </>
-              ) : (
-                <Link className="cuenta" to="/login">
-                  <Usuario />
-                  <span>
-                    <span className="cuenta__saludo">Banca por Internet</span>
-                    <span className="cuenta__accion">Iniciar sesión</span>
-                  </span>
-                </Link>
-              )}
-            </div>
-          </div>
-
-          <nav
-            className="nav"
-            aria-label="Principal Banco Andino"
-            style={{ backgroundColor: "#0f172a" }}
-          >
-            <div className="contenedor">
-              <ul>
-                <li>
-                  <NavLink to="/banco" end className={activo}>
-                    Inicio Banco
-                  </NavLink>
-                </li>
-                <li>
-                  <NavLink to="/banco/abrir-cuenta" className={activo}>
-                    Abrir cuenta
-                  </NavLink>
-                </li>
-                <li>
-                  <NavLink to="/banco/mis-cuentas" className={activo}>
-                    Mis cuentas
-                  </NavLink>
-                </li>
-              </ul>
-            </div>
-          </nav>
-        </header>
-
-        <MenuRoles />
-        <Migas />
-        <main id="contenido" tabIndex={-1}>
-          <div className="contenedor pagina">
-            <PageTransition />
-          </div>
-        </main>
-
-        <footer
-          className="footer no-print"
-          style={{ backgroundColor: "#0f172a", color: "#cbd5e1" }}
-        >
-          <div className="contenedor footer__cols">
-            <div>
-              <Link className="logo" to="/banco" style={{ color: "#fff" }}>
-                <img
-                  src="/img/logo-banco.svg"
-                  alt=""
-                  width="44"
-                  height="44"
-                  style={{ marginRight: "10px" }}
-                />
-                Banco<span style={{ color: "#38bdf8" }}>Andino</span>
-              </Link>
-              <p>
-                Tu entidad financiera aliada. Abre tu cuenta digital en minutos
-                y paga directo en MegaMercado.
-              </p>
-            </div>
-            <div>
-              <h2>Productos</h2>
-              <ul>
-                <li>
-                  <Link to="/banco/abrir-cuenta">Cuenta Digital Soles</Link>
-                </li>
-                <li>
-                  <Link to="/banco/mis-cuentas">Consulta de saldos</Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h2>Alianzas</h2>
-              <ul>
-                <li>
-                  <a href="/" target="_blank" rel="noopener noreferrer">
-                    Tienda MegaMercado ↗
-                  </a>
-                </li>
-                <li>
-                  <Link to="/sedes">Agencias y horarios</Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <p className="footer__copy">
-            © 2026 Banco Andino Perú · Todos los derechos reservados
-          </p>
-        </footer>
-      </>
-    );
-  }
-
-  // =========================================================================
-  // 2. DISEÑO NORMAL PARA MEGAMERCADO
-  // =========================================================================
   return (
     <>
       <a className="saltar" href="#contenido">

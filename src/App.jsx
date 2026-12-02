@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Layout from './components/Layout.jsx';
@@ -33,11 +34,24 @@ const BANCO_CLIENTE = [['banco', 'cliente']];
 const BANCO_CAJERA = [['banco', 'empleado']];
 const guard = (reglas, el) => <RutaProtegida reglas={reglas}>{el}</RutaProtegida>;
 
-// Dos sitios independientes (MegaMercado y Banco Andino) dentro de una sola SPA con un solo login.
-// Al cambiar de sitio, el anterior sale con un fundido y el nuevo entra (animación de salida + entrada).
 export default function App() {
   const location = useLocation();
   const sitio = location.pathname.startsWith('/banco') ? 'banco' : 'mega';
+
+  // Actualiza el título e ícono de la pestaña del navegador según el sitio activo
+  useEffect(() => {
+    const esBanco = sitio === 'banco';
+    document.title = esBanco ? 'Banco Andino Perú' : 'MegaMercado Perú';
+
+    let favicon = document.querySelector("link[rel='icon']");
+    if (!favicon) {
+      favicon = document.createElement('link');
+      favicon.rel = 'icon';
+      document.head.appendChild(favicon);
+    }
+    favicon.href = esBanco ? '/img/logo-banco.svg?v=2' : '/img/logo-cesta.svg?v=1';
+  }, [sitio]);
+
   return (
     <AnimatePresence mode="wait">
       <motion.div key={sitio} className="sitio" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.3 } }} exit={{ opacity: 0, transition: { duration: 0.18 } }}>
