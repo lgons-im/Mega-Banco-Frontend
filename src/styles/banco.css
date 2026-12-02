@@ -437,8 +437,10 @@ td {
 }
 
 /* Portada */
+/* Portada */
 .bk-hero {
-  background: linear-gradient(160deg, var(--navy-d), var(--navy) 55%, #123CA8);
+  background: linear-gradient(rgba(7, 28, 89, 0.72), rgba(7, 28, 89, 0.72)),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJ9C7v5unNm5xweKLTp6zgo8j2etGO49Bh2yBBFrf7kA&s=10") center / cover no-repeat;
   color: #fff;
   overflow: hidden;
 }
