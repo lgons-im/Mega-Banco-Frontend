@@ -42,9 +42,14 @@ export default function Layout() {
   // Detecta si la ruta actual pertenece a Banco Andino
   const esBanco = pathname.startsWith("/banco");
 
-  // Cambia el título de la pestaña del navegador automáticamente
+  // Cambia el título y el ícono (favicon) de la pestaña del navegador según la sección
   useEffect(() => {
     document.title = esBanco ? "Banco Andino Perú" : "MegaMercado Perú";
+
+    const favicon = document.querySelector("link[rel='icon']");
+    if (favicon) {
+      favicon.href = esBanco ? "/img/logo-banco.svg" : "/img/logo-cesta.svg";
+    }
   }, [esBanco]);
 
   const unidades = Object.values(carrito).reduce(
@@ -58,7 +63,7 @@ export default function Layout() {
   const activo = ({ isActive }) => (isActive ? "on" : undefined);
 
   // =========================================================================
-  // 1. DISEÑO EXCLUSIVO PARA BANCO ANDINO (Cuando se abre /banco en otra pestaña)
+  // 1. DISEÑO EXCLUSIVO PARA BANCO ANDINO
   // =========================================================================
   if (esBanco) {
     return (
@@ -95,6 +100,13 @@ export default function Layout() {
               to="/banco"
               aria-label="Banco Andino, ir al inicio"
             >
+              <img
+                src="/img/logo-banco.svg"
+                alt=""
+                width="44"
+                height="44"
+                style={{ marginRight: "10px" }}
+              />
               Banco<span style={{ color: "#0284c7" }}>Andino</span>
             </Link>
 
@@ -175,6 +187,13 @@ export default function Layout() {
           <div className="contenedor footer__cols">
             <div>
               <Link className="logo" to="/banco" style={{ color: "#fff" }}>
+                <img
+                  src="/img/logo-banco.svg"
+                  alt=""
+                  width="44"
+                  height="44"
+                  style={{ marginRight: "10px" }}
+                />
                 Banco<span style={{ color: "#38bdf8" }}>Andino</span>
               </Link>
               <p>
