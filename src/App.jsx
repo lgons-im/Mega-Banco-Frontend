@@ -38,18 +38,16 @@ export default function App() {
   const location = useLocation();
   const sitio = location.pathname.startsWith('/banco') ? 'banco' : 'mega';
 
-  // Actualiza el título e ícono de la pestaña del navegador según el sitio activo
   useEffect(() => {
     const esBanco = sitio === 'banco';
     document.title = esBanco ? 'Banco Andino Perú' : 'MegaMercado Perú';
 
-    let favicon = document.querySelector("link[rel='icon']");
-    if (!favicon) {
-      favicon = document.createElement('link');
-      favicon.rel = 'icon';
-      document.head.appendChild(favicon);
-    }
-    favicon.href = esBanco ? '/img/logo-banco.svg?v=2' : '/img/logo-cesta.svg?v=1';
+    document.querySelectorAll("link[rel*='icon']").forEach((el) => el.remove());
+    const link = document.createElement('link');
+    link.rel = 'icon';
+    link.type = 'image/svg+xml';
+    link.href = esBanco ? '/img/logo-banco.svg?v=3' : '/img/logo-cesta.svg?v=3';
+    document.head.appendChild(link);
   }, [sitio]);
 
   return (
