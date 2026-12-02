@@ -436,11 +436,9 @@ td {
   cursor: pointer;
 }
 
-/* Portada */
-/* Portada */
 .bk-hero {
   background: linear-gradient(rgba(7, 28, 89, 0.72), rgba(7, 28, 89, 0.72)),
-    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJ9C7v5unNm5xweKLTp6zgo8j2etGO49Bh2yBBFrf7kA&s=10") center / cover no-repeat;
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrLOVkhkCpI-CcZ-YJzeTvtqV0JFWq4v1mqVDkjA5gB9mIHCrbIWW7RmE1&s=10") center / cover no-repeat;
   color: #fff;
   overflow: hidden;
 }
