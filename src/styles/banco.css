@@ -287,7 +287,7 @@ td {
 }
 
 .bk-header {
-  background: #ffffff;
+  background: #cddce0;
   /* Fondo blanco */
   position: sticky;
   top: 0;
@@ -1163,7 +1163,7 @@ td {
 
 /* Pie */
 .bk-footer {
-  background: var(--navy-d);
+  background: #7EA6F5;
   color: #C9D8FF;
   margin-top: auto;
   padding-top: 50px;
